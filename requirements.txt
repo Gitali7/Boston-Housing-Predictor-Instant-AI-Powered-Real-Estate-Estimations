@@ -1,0 +1,6 @@
+tabpfn
+fastapi
+uvicorn
+scikit-learn
+pandas
+numpy

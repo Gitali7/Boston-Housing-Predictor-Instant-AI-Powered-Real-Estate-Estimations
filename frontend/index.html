@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boston Housing Predictor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <div class="container">
+        <div class="card glass">
+            <header>
+                <h1><i class="fa-solid fa-city"></i> Boston Housing AI</h1>
+                <p>Instant Real-Estate Estimation</p>
+            </header>
+
+            <div class="input-group">
+                <div class="input-item">
+                    <label for="crim"><i class="fa-solid fa-shield-halved"></i> Crime Rate (CRIM)</label>
+                    <div class="range-container">
+                        <input type="range" id="crim" min="0" max="20" step="0.1" value="0.2"
+                            oninput="updateValue('crim-val', this.value)">
+                        <span id="crim-val" class="value-display">0.2</span>
+                    </div>
+                    <small>Per capita crime rate by town</small>
+                </div>
+
+                <div class="input-item">
+                    <label for="rooms"><i class="fa-solid fa-bed"></i> Rooms (RM)</label>
+                    <div class="range-container">
+                        <input type="range" id="rooms" min="1" max="9" step="0.1" value="6.0"
+                            oninput="updateValue('rooms-val', this.value)">
+                        <span id="rooms-val" class="value-display">6.0</span>
+                    </div>
+                    <small>Average number of rooms per dwelling</small>
+                </div>
+
+                <div class="input-item">
+                    <label for="lstat"><i class="fa-solid fa-chart-line"></i> Lower Status % (LSTAT)</label>
+                    <div class="range-container">
+                        <input type="range" id="lstat" min="1" max="40" step="0.1" value="10.0"
+                            oninput="updateValue('lstat-val', this.value)">
+                        <span id="lstat-val" class="value-display">10.0%</span>
+                    </div>
+                    <small>Percentage of lower status population</small>
+                </div>
+            </div>
+
+            <button onclick="predictPrice()" id="predict-btn" class="glow-on-hover">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Price
+            </button>
+
+            <div id="result-area" class="hidden">
+                <div class="result-content">
+                    <p class="result-label">Estimated Value</p>
+                    <h2 id="price-display">$0.00</h2>
+
+                    <div id="breakdown-area" class="breakdown-container">
+                        <!-- Breakdown items injected by JS -->
+                    </div>
+
+                    <p class="confidence"><i class="fa-solid fa-circle-check"></i> AI Confidence: High (Pre-trained)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
