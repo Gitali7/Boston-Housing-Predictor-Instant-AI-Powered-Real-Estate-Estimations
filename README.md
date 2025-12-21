@@ -52,7 +52,7 @@ python train_model.py
 ### Step 3: Start the Backend Server
 Launch the FastAPI server to handle predictions:
 ```bash
-uvicorn backend.main:app --host 127.0.0.1 --port 8000
+uvicorn backend.main:app --host 127.0.0.1 --port 8005
 ```
 *Keep this terminal window open!*
 
